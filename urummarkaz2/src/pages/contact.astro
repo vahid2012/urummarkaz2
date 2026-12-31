@@ -5,46 +5,52 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
   name: 'تماس با اروم مرکز',
-  description: 'راه‌های ارتباطی با اروم مرکز',
+  description: 'راه‌های ارتباطی با اروم مرکز برای پیگیری خدمات صادرات، واردات و امور گمرکی',
   url: 'https://urummarkaz.ir/contact',
 };
 ---
 
 <Layout
-  title="تماس با ما | اروم مرکز"
-  description="راه‌های ارتباطی با اروم مرکز: تلفن، واتساپ و اینستاگرام. مشاوره صادرات، واردات و خدمات گمرکی."
-  keywords="تماس اروم مرکز, تلفن, واتساپ, اینستاگرام, صادرات ارومیه"
+  title="تماس با اروم مرکز | تلفن و واتساپ"
+  description="برای پیگیری خدمات صادرات، واردات و امور گمرکی با اروم مرکز تماس بگیرید یا در واتساپ پیام دهید. شماره همراه و تلفن ثابت مجموعه."
+  keywords="تماس اروم مرکز, تلفن اروم مرکز, واتساپ اروم مرکز, مشاوره صادرات ارومیه"
   jsonLd={jsonLd}
 >
   <section class="bg-gradient-to-br from-slate-800 to-slate-900 text-white py-16">
     <div class="max-w-3xl mx-auto px-4 text-center">
-      <h1 class="text-3xl md:text-4xl font-extrabold mb-4">تماس با ما</h1>
-      <p class="text-slate-300">برای مشاوره صادرات، واردات و خدمات گمرکی با ما در ارتباط باشید</p>
+      <h1 class="text-3xl md:text-4xl font-extrabold mb-4">ارتباط با اروم مرکز</h1>
+      <p class="text-slate-300 leading-7">برای مطرح کردن موضوع صادرات، واردات یا خدمات گمرکی، از راه ارتباطی دلخواه خود استفاده کنید.</p>
+      <a href="tel:+989143403431" class="inline-flex mt-6 bg-emerald-500 hover:bg-emerald-400 text-white px-7 py-3 rounded-xl font-bold transition-colors">تماس مستقیم با موبایل</a>
     </div>
   </section>
 
-  <article class="max-w-3xl mx-auto px-4 py-12">
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-      <a href="tel:09143403431" class="bg-white rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
-        <div class="text-3xl mb-2">📞</div>
-        <h2 class="font-bold text-slate-800 mb-1">تلفن همراه</h2>
-        <p class="text-sm text-slate-600" dir="ltr">09143403431</p>
+  <article class="max-w-4xl mx-auto px-4 py-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <a href="tel:+989143403431" class="bg-white rounded-2xl p-6 text-center shadow-sm border border-slate-100 hover:border-emerald-300 hover:shadow-md transition-all">
+        <div class="text-3xl mb-3" aria-hidden="true">📞</div>
+        <h2 class="font-bold text-slate-800 mb-2">تلفن همراه</h2>
+        <p class="text-lg text-slate-700" dir="ltr">09143403431</p>
+        <span class="inline-block text-sm font-bold text-emerald-700 mt-3">برای تماس ضربه بزنید</span>
       </a>
-      <a href="https://wa.me/989143403431" target="_blank" rel="noopener noreferrer" class="bg-white rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
-        <div class="text-3xl mb-2">💬</div>
-        <h2 class="font-bold text-slate-800 mb-1">واتساپ</h2>
-        <p class="text-sm text-slate-600" dir="ltr">09143403431</p>
+      <a href="https://wa.me/989143403431?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AF%D8%B1%DB%8C%D8%A7%D9%81%D8%AA%20%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%DB%8C%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D8%B1%D9%88%D9%85%20%D9%85%D8%B1%DA%A9%D8%B2%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85." target="_blank" rel="noopener noreferrer" class="bg-white rounded-2xl p-6 text-center shadow-sm border border-slate-100 hover:border-emerald-300 hover:shadow-md transition-all">
+        <div class="text-3xl mb-3" aria-hidden="true">💬</div>
+        <h2 class="font-bold text-slate-800 mb-2">واتساپ</h2>
+        <p class="text-lg text-slate-700" dir="ltr">09143403431</p>
+        <span class="inline-block text-sm font-bold text-emerald-700 mt-3">ارسال پیام</span>
       </a>
-      <a href="https://instagram.com/vahid.gholipour2026" target="_blank" rel="noopener noreferrer" class="bg-white rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
-        <div class="text-3xl mb-2">📷</div>
-        <h2 class="font-bold text-slate-800 mb-1">اینستاگرام</h2>
-        <p class="text-sm text-slate-600" dir="ltr">vahid.gholipour2026</p>
+      <a href="tel:+984433465524" class="bg-white rounded-2xl p-6 text-center shadow-sm border border-slate-100 hover:border-emerald-300 hover:shadow-md transition-all">
+        <div class="text-3xl mb-3" aria-hidden="true">☎️</div>
+        <h2 class="font-bold text-slate-800 mb-2">تلفن ثابت</h2>
+        <p class="text-lg text-slate-700" dir="ltr">04433465524</p>
+        <span class="inline-block text-sm font-bold text-emerald-700 mt-3">برای تماس ضربه بزنید</span>
+      </a>
+      <a href="https://instagram.com/vahid.gholipour2026" target="_blank" rel="noopener noreferrer" class="bg-white rounded-2xl p-6 text-center shadow-sm border border-slate-100 hover:border-emerald-300 hover:shadow-md transition-all">
+        <div class="text-3xl mb-3" aria-hidden="true">📷</div>
+        <h2 class="font-bold text-slate-800 mb-2">اینستاگرام</h2>
+        <p class="text-lg text-slate-700" dir="ltr">@vahid.gholipour2026</p>
+        <span class="inline-block text-sm font-bold text-emerald-700 mt-3">مشاهده صفحه</span>
       </a>
     </div>
-
-    <div class="bg-slate-100 rounded-2xl p-6 text-center">
-      <h2 class="font-bold text-slate-800 mb-2">تلفن ثابت</h2>
-      <p class="text-lg text-slate-700" dir="ltr">04433465524</p>
-    </div>
+    <p class="text-sm text-slate-500 text-center mt-8 leading-7">هنگام تماس یا ارسال پیام، نوع کالا، کشور مقصد یا مبدأ و خدمت موردنیاز را ذکر کنید تا موضوع سریع‌تر بررسی شود.</p>
   </article>
 </Layout>
