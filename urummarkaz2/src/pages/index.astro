@@ -2,12 +2,26 @@
 import Layout from '../layouts/Layout.astro';
 import { pages } from '../data/pages';
 
+const organization = {
+  '@type': 'Organization',
+  name: 'اروم مرکز',
+  url: 'https://urummarkaz.ir/',
+  telephone: ['+989143403431', '+984433465524'],
+  description: 'خدمات مشاوره صادرات و واردات، امور گمرکی و ارتباطات تجاری در آذربایجان غربی',
+};
+
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'اروم مرکز',
-  url: 'https://urummarkaz.ir',
-  description: 'مرجع صادرات، واردات و خدمات گمرکی آذربایجان غربی',
+  '@graph': [
+    organization,
+    {
+      '@type': 'WebSite',
+      name: 'اروم مرکز',
+      url: 'https://urummarkaz.ir/',
+      inLanguage: 'fa-IR',
+      publisher: { '@type': 'Organization', name: 'اروم مرکز' },
+    },
+  ],
 };
 
 const categoryLabels: Record<string, string> = {
@@ -25,87 +39,102 @@ const categoryColors: Record<string, string> = {
 ---
 
 <Layout
-  title="اروم مرکز | مرجع صادرات، واردات و خدمات گمرکی آذربایجان غربی"
-  description="مرجع تخصصی صادرات، واردات و خدمات گمرکی استان آذربایجان غربی. ۳۰ موضوع تخصصی از صادرات سیب ارومیه تا واردات و ترخیص کالا."
-  keywords="صادرات ارومیه, واردات ارومیه, گمرک ارومیه, صادرات به عراق, آذربایجان غربی, اروم مرکز"
+  title="اروم مرکز | مشاوره صادرات، واردات و خدمات گمرکی آذربایجان غربی"
+  description="اروم مرکز؛ مسیر ارتباط با خدمات مشاوره صادرات و واردات، امور گمرکی و تجارت بین‌المللی در آذربایجان غربی. برای بررسی نیاز تجاری خود تماس بگیرید."
+  keywords="صادرات ارومیه, واردات ارومیه, خدمات گمرکی آذربایجان غربی, ترخیص کالا, صادرات به عراق, صادرات به ترکیه"
+  image="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&h=600&fit=crop"
   jsonLd={jsonLd}
 >
-  {/* Hero */}
-  <section class="relative h-80 md:h-96 flex items-center overflow-hidden">
-    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&h=600&fit=crop" alt="صادرات و واردات آذربایجان غربی" class="absolute inset-0 w-full h-full object-cover" loading="eager" />
-    <div class="absolute inset-0 bg-gradient-to-l from-slate-900/95 to-slate-800/60"></div>
-    <div class="relative max-w-5xl mx-auto px-4 w-full">
-      <h1 class="text-3xl md:text-5xl font-extrabold text-white leading-tight">اروم مرکز</h1>
-      <p class="text-lg text-slate-300 mt-3 leading-relaxed max-w-2xl">
-        مرجع تخصصی صادرات، واردات و خدمات گمرکی استان آذربایجان غربی. ۳۰ موضوع تخصصی از صادرات سیب ارومیه تا واردات و ترخیص کالا.
+  <section class="relative min-h-[340px] md:min-h-[400px] flex items-center overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&h=600&fit=crop" alt="فعالیت‌های بازرگانی و حمل‌ونقل بین‌المللی" class="absolute inset-0 w-full h-full object-cover" loading="eager" fetchpriority="high" />
+    <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-900/85 to-slate-800/55"></div>
+    <div class="relative max-w-5xl mx-auto px-4 py-14 w-full">
+      <p class="text-emerald-300 font-bold mb-3">اروم مرکز | آذربایجان غربی</p>
+      <h1 class="text-3xl md:text-5xl font-extrabold text-white leading-tight">برای تجارت خود، مسیر روشن‌تری انتخاب کنید</h1>
+      <p class="text-lg text-slate-200 mt-4 leading-relaxed max-w-2xl">
+        برای بررسی نیازهای صادرات، واردات و امور گمرکی، با اروم مرکز در ارتباط باشید. موضوع و مقصد تجاری خود را مطرح کنید تا درباره خدمات قابل ارائه راهنمایی بگیرید.
       </p>
-      <div class="mt-6 flex gap-3">
-        <a href="tel:09143403431" class="bg-emerald-500 hover:bg-emerald-400 text-white px-6 py-3 rounded-xl font-bold transition-colors">
-          تماس: ۰۹۱۴۳۴۰۳۴۳۱
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="tel:+989143403431" class="bg-emerald-500 hover:bg-emerald-400 text-white px-6 py-3 rounded-xl font-bold transition-colors" aria-label="تماس با شماره همراه اروم مرکز">
+          تماس مستقیم: ۰۹۱۴۳۴۰۳۴۳۱
         </a>
-        <a href="https://wa.me/989143403431" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 py-3 rounded-xl font-bold transition-colors">
-          واتساپ
+        <a href="https://wa.me/989143403431?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AF%D8%B1%DB%8C%D8%A7%D9%81%D8%AA%20%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%DB%8C%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D8%B1%D9%88%D9%85%20%D9%85%D8%B1%DA%A9%D8%B2%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85." target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 px-6 py-3 rounded-xl font-bold transition-colors">
+          گفت‌وگو در واتساپ
         </a>
       </div>
+      <p class="text-slate-300 text-sm mt-4">تلفن ثابت: <a class="underline underline-offset-4 hover:text-white" href="tel:+984433465524">۰۴۴۳۳۴۶۵۵۲۴</a></p>
     </div>
   </section>
 
-  {/* Services section */}
-  <section id="services" class="max-w-5xl mx-auto px-4 py-16">
-    <div class="text-center mb-10">
-      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800">دسته‌بندی خدمات</h2>
-      <p class="text-slate-500 mt-2">صادرات، واردات، حمل و نقل و مشاوره گمرکی</p>
+  <section id="services" class="max-w-5xl mx-auto px-4 py-14">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800">خدمات و موضوعات تخصصی</h2>
+      <p class="text-slate-600 mt-3">موضوع موردنظر را انتخاب کنید تا به راهنمای مرتبط دسترسی داشته باشید.</p>
     </div>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <nav aria-label="دسته‌بندی خدمات" class="grid grid-cols-2 md:grid-cols-4 gap-4">
       {Object.entries(categoryLabels).map(([key, label]) => (
-        <a href={`#pages`} class="bg-white rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+        <a href={`#category-${key}`} class="bg-white rounded-2xl p-5 text-center shadow-sm border border-slate-100 hover:border-emerald-300 hover:shadow-md transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">
           <span class={`inline-block text-sm font-bold px-4 py-2 rounded-full ${categoryColors[key]}`}>{label}</span>
+          <span class="block text-xs text-slate-500 mt-3">مشاهده موضوعات</span>
         </a>
       ))}
+    </nav>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 pb-6">
+    <div class="grid md:grid-cols-2 gap-5">
+      <a href="/business-services" class="bg-white rounded-2xl p-6 border border-slate-200 hover:border-emerald-400 transition-colors">
+        <h2 class="font-bold text-lg text-slate-800">خدمات تشریفات بازرگانی</h2>
+        <p class="text-sm text-slate-600 mt-2 leading-7">اطلاعات خدمات پشتیبانی و هماهنگی سفرهای تجاری را ببینید.</p>
+        <span class="inline-block text-emerald-700 font-bold text-sm mt-3">جزئیات خدمات ←</span>
+      </a>
+      <a href="/business-tours" class="bg-white rounded-2xl p-6 border border-slate-200 hover:border-emerald-400 transition-colors">
+        <h2 class="font-bold text-lg text-slate-800">تورهای تجاری و نمایشگاهی</h2>
+        <p class="text-sm text-slate-600 mt-2 leading-7">با موضوعات سفرهای تجاری و بازدیدهای نمایشگاهی آشنا شوید.</p>
+        <span class="inline-block text-emerald-700 font-bold text-sm mt-3">مشاهده تورها ←</span>
+      </a>
     </div>
   </section>
 
-  {/* All pages */}
-  <section id="pages" class="max-w-6xl mx-auto px-4 py-12">
-    <div class="text-center mb-10">
-      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800">مقالات و خدمات تخصصی</h2>
-      <p class="text-slate-500 mt-2">۳۰ موضوع کامل درباره صادرات، واردات و گمرک آذربایجان غربی</p>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {pages.map((page) => (
-        <a href={`/${page.slug}`} class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-          <div class="relative h-44 overflow-hidden">
-            <img src={page.image} alt={page.imageAlt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-            <span class={`absolute top-3 right-3 text-xs font-bold px-2 py-1 rounded ${categoryColors[page.category]}`}>
-              {categoryLabels[page.category]}
-            </span>
+  {Object.entries(categoryLabels).map(([key, label]) => {
+    const categoryPages = pages.filter((page) => page.category === key);
+    return categoryPages.length > 0 && (
+      <section id={`category-${key}`} class="max-w-6xl mx-auto px-4 py-10 scroll-mt-24">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-800">{label}</h2>
+            <p class="text-sm text-slate-500 mt-2">راهنماها و موضوعات مرتبط با {label}</p>
           </div>
-          <div class="p-5">
-            <h3 class="font-bold text-slate-800 leading-snug line-clamp-2 group-hover:text-emerald-600 transition-colors">{page.title}</h3>
-            <p class="text-sm text-slate-500 mt-2 line-clamp-2">{page.metaDescription}</p>
-          </div>
-        </a>
-      ))}
-    </div>
-  </section>
+          <span class={`text-xs font-bold px-3 py-2 rounded-full ${categoryColors[key]}`}>{categoryPages.length} موضوع</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {categoryPages.map((page) => (
+            <a href={`/${page.slug}`} class="group bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-lg hover:border-emerald-200 transition-all">
+              <div class="relative h-44 overflow-hidden">
+                <img src={page.image} alt={page.imageAlt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+                <span class={`absolute top-3 right-3 text-xs font-bold px-2 py-1 rounded ${categoryColors[page.category]}`}>{categoryLabels[page.category]}</span>
+              </div>
+              <div class="p-5">
+                <h3 class="font-bold text-slate-800 leading-snug line-clamp-2 group-hover:text-emerald-700 transition-colors">{page.title}</h3>
+                <p class="text-sm text-slate-600 mt-2 line-clamp-3 leading-6">{page.metaDescription}</p>
+                <span class="inline-block text-sm text-emerald-700 font-bold mt-4">مطالعه راهنما ←</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    );
+  })}
 
-  {/* Contact CTA */}
   <section class="max-w-5xl mx-auto px-4 py-12">
-    <div id="contact" class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-8 md:p-12 text-center">
-      <h2 class="text-2xl font-bold text-white mb-3">تماس با اروم مرکز</h2>
-      <p class="text-slate-300 mb-6">برای مشاوره صادرات، واردات و خدمات گمرکی با ما در ارتباط باشید</p>
+    <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-8 md:p-12 text-center">
+      <h2 class="text-2xl font-bold text-white mb-3">برای بررسی موضوع تجاری خود تماس بگیرید</h2>
+      <p class="text-slate-300 mb-6 leading-7">نوع کالا، کشور مبدأ یا مقصد و خدمت موردنیازتان را در تماس یا واتساپ توضیح دهید.</p>
       <div class="flex flex-wrap gap-3 justify-center">
-        <a href="tel:09143403431" class="bg-emerald-500 hover:bg-emerald-400 text-white px-6 py-3 rounded-xl font-bold transition-colors">
-          تلفن: ۰۹۱۴۳۴۰۳۴۳۱
-        </a>
-        <a href="https://wa.me/989143403431" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 py-3 rounded-xl font-bold transition-colors">
-          واتساپ
-        </a>
-        <a href="https://instagram.com/vahid.gholipour2026" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 py-3 rounded-xl font-bold transition-colors">
-          اینستاگرام
-        </a>
+        <a href="tel:+989143403431" class="bg-emerald-500 hover:bg-emerald-400 text-white px-6 py-3 rounded-xl font-bold transition-colors">تماس با اروم مرکز</a>
+        <a href="https://wa.me/989143403431" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 py-3 rounded-xl font-bold transition-colors">ارسال پیام واتساپ</a>
+        <a href="/contact" class="bg-white text-slate-800 px-6 py-3 rounded-xl font-bold hover:bg-slate-100 transition-colors">تمام راه‌های ارتباطی</a>
       </div>
-      <p class="text-slate-400 text-sm mt-4">تلفن ثابت: ۰۴۴۳۳۴۶۵۵۲۴</p>
     </div>
   </section>
 </Layout>
