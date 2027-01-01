@@ -23,8 +23,8 @@ const jsonLd = {
   inLanguage: 'fa-IR',
   articleSection: page.category,
   mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
-  author: { '@type': 'Organization', '@id': organizationId, name: 'اروم مرکز' },
-  publisher: { '@type': 'Organization', '@id': organizationId, name: 'اروم مرکز' },
+  author: { '@type': 'Organization', '@id': organizationId, name: 'اروم مرکز', url: 'https://urummarkaz.ir/about' },
+  publisher: { '@type': 'Organization', '@id': organizationId, name: 'اروم مرکز', url: 'https://urummarkaz.ir/about' },
 };
 
 const breadcrumbLd = {
@@ -61,6 +61,7 @@ const categoryColors: Record<string, string> = {
 ---
 
 <Layout
+  ogType="article"
   title={page.metaTitle}
   description={page.metaDescription}
   image={page.image}
@@ -88,6 +89,7 @@ const categoryColors: Record<string, string> = {
   {/* Content */}
   <article class="max-w-3xl mx-auto px-4 py-12 space-y-8">
     <p class="text-lg text-slate-700 leading-relaxed">{page.intro}</p>
+    <p class="text-xs text-slate-500">ناشر و مسئول انتشار: <a href="/about" class="text-emerald-700 underline underline-offset-4">اروم مرکز</a></p>
 
     {page.sections.map((section) => (
       <section class="space-y-4">
