@@ -20,6 +20,7 @@ const jsonLd = {
   description: page.metaDescription,
   image: page.image,
   inLanguage: 'fa-IR',
+  articleSection: page.category,
   mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
   author: { '@type': 'Organization', '@id': organizationId, name: 'اروم مرکز' },
   publisher: { '@type': 'Organization', '@id': organizationId, name: 'اروم مرکز' },
@@ -99,6 +100,21 @@ const categoryColors: Record<string, string> = {
         ))}
       </section>
     ))}
+
+    {/* Official references and regulatory accuracy note */}
+    <aside class="rounded-2xl border border-slate-200 bg-white p-6" aria-labelledby="official-sources-title">
+      <h2 id="official-sources-title" class="text-lg font-bold text-slate-800 mb-3">مراجع رسمی برای بررسی و استعلام</h2>
+      <p class="text-sm leading-7 text-slate-600 mb-4">
+        این مطلب راهنمای عمومی است. کد تعرفه، حقوق ورودی، مجوزها، مدارک و شرایط ورود یا خروج کالا ممکن است با توجه به مشخصات محموله، کشور مقصد و مقررات روز تغییر کند. پیش از خرید، فروش یا ارسال کالا، اطلاعات پرونده را از مراجع رسمی استعلام کنید.
+      </p>
+      <ul class="list-disc pr-5 space-y-2 text-sm">
+        <li><a href="https://irica.ir/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline underline-offset-4">گمرک جمهوری اسلامی ایران؛ بخشنامه‌ها و اطلاعیه‌های گمرکی</a></li>
+        <li><a href="https://www.ntsw.ir/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline underline-offset-4">سامانه جامع تجارت؛ ثبت درخواست‌ها و ضوابط تجاری</a></li>
+        {page.category === 'export' && (
+          <li><a href="https://pms.ppo.ir/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline underline-offset-4">سامانه صدور گواهی بهداشت گیاهی؛ در صورت شمول محموله‌های گیاهی</a></li>
+        )}
+      </ul>
+    </aside>
 
     {/* FAQ */}
     {page.faqs.length > 0 && (
