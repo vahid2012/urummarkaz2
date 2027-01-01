@@ -23,57 +23,90 @@
 
 html {
   font-family: 'Vazirmatn', sans-serif;
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: #f8fafc;
-  color: #1e293b;
-}
-
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-
-/* Readability and accessibility baseline */
-html {
   font-size: 16px;
+  scroll-behavior: smooth;
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-size: 1rem;
-  line-height: 1.85;
+  background-color: #f8fafc;
   color: #1e293b;
+  font-size: 1rem;
+  line-height: 1.9;
   text-rendering: optimizeLegibility;
+  font-kerning: normal;
 }
 
 p,
 li {
-  line-height: 1.85;
-}
-
-.text-sm {
-  font-size: 0.9375rem;
-  line-height: 1.8;
-}
-
-.text-xs {
-  font-size: 0.8125rem;
-  line-height: 1.7;
+  line-height: 1.9;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  line-height: 1.35;
-  text-wrap: balance;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.text-sm {
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.text-xs {
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+/* Long-form Persian content: comfortable measure and clear hierarchy. */
+main article {
+  max-width: 52rem;
+  font-size: 1.0625rem;
+}
+
+main article > p,
+main article section > p {
+  font-size: 1.0625rem;
+  line-height: 2;
+  color: #334155;
+}
+
+main article h2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  line-height: 1.55;
+  margin-block: 0.25rem 0.75rem;
+}
+
+main article h3 {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+main article .text-sm {
+  font-size: 1rem;
+  line-height: 1.95;
+}
+
+main article .text-xs {
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+main article p + p {
+  margin-top: 0.85rem;
+}
+
+main article li {
+  margin-block: 0.35rem;
+}
+
+main article a:not([class*="bg-"]) {
+  color: #047857;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 a,
@@ -95,13 +128,40 @@ summary:focus-visible {
   color: #064e3b;
 }
 
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 @media (max-width: 640px) {
-  body {
-    line-height: 1.9;
+  html {
+    font-size: 16px;
   }
 
-  .text-sm {
-    font-size: 0.9375rem;
+  body {
+    line-height: 1.95;
+  }
+
+  main article {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    font-size: 1rem;
+  }
+
+  main article > p,
+  main article section > p {
+    font-size: 1rem;
+    line-height: 2;
+  }
+
+  main article h2 {
+    font-size: 1.25rem;
+  }
+
+  main article h3 {
+    font-size: 1.0625rem;
   }
 }
 
