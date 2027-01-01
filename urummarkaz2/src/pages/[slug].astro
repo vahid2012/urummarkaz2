@@ -114,6 +114,9 @@ const categoryColors: Record<string, string> = {
         {page.category === 'export' && (
           <li><a href="https://pms.ppo.ir/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline underline-offset-4">سامانه صدور گواهی بهداشت گیاهی؛ در صورت شمول محموله‌های گیاهی</a></li>
         )}
+        {['export-servo-border-europe-gateway', 'international-transport-maku-free-zone'].includes(page.slug) && (
+          <li><a href="https://www.iru.org/what-we-do/facilitating-trade-and-transit/tir/how-tir-works" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline underline-offset-4">اتحادیه بین‌المللی حمل‌ونقل جاده‌ای؛ نحوه عملکرد سامانه TIR</a></li>
+        )}
       </ul>
     </aside>
 
