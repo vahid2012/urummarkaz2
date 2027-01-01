@@ -9,6 +9,7 @@ interface Props {
   description: string;
   image?: string;
   keywords?: string;
+  ogType?: string;
   jsonLd?: object;
 }
 
@@ -16,6 +17,7 @@ const {
   title,
   description,
   image,
+  ogType = 'website',
   jsonLd
 } = Astro.props;
 
@@ -70,7 +72,7 @@ const safeJsonLd = jsonLd
 
     <!-- Open Graph -->
     <meta property="og:locale" content="fa_IR" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="اروم مرکز" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
