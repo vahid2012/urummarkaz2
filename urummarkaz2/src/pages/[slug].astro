@@ -11,19 +11,27 @@ export async function getStaticPaths() {
 
 const { page } = Astro.props;
 
+const organizationId = 'https://urummarkaz.ir/#organization';
+const pageUrl = `https://urummarkaz.ir/${page.slug}`;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: page.title,
+  '@type': 'Article',
+  headline: page.title,
   description: page.metaDescription,
   image: page.image,
-  provider: {
-    '@type': 'Organization',
-    name: 'اروم مرکز',
-    telephone: '09143403431',
-  },
-  areaServed: 'West Azerbaijan, Iran',
-  url: `https://urummarkaz.ir/${page.slug}`,
+  inLanguage: 'fa-IR',
+  mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+  author: { '@type': 'Organization', '@id': organizationId, name: 'اروم مرکز' },
+  publisher: { '@type': 'Organization', '@id': organizationId, name: 'اروم مرکز' },
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'خانه', item: 'https://urummarkaz.ir/' },
+    { '@type': 'ListItem', position: 2, name: page.title, item: pageUrl },
+  ],
 };
 
 const faqLd = {
@@ -55,13 +63,18 @@ const categoryColors: Record<string, string> = {
   description={page.metaDescription}
   image={page.image}
   keywords={page.keywords}
-  jsonLd={[jsonLd, faqLd]}
+  jsonLd={[jsonLd, breadcrumbLd, faqLd]}
 >
   {/* Hero */}
   <section class="relative h-72 md:h-96 flex items-end overflow-hidden">
     <img src={page.image} alt={page.imageAlt} class="absolute inset-0 w-full h-full object-cover" loading="eager" />
     <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-800/50 to-transparent"></div>
     <div class="relative max-w-5xl mx-auto px-4 pb-8 w-full">
+      <nav aria-label="مسیر راهنما" class="text-sm text-slate-300 mb-3">
+        <a href="/" class="hover:text-white underline-offset-4 hover:underline">خانه</a>
+        <span class="mx-2" aria-hidden="true">/</span>
+        <span aria-current="page">{page.title}</span>
+      </nav>
       <span class={`inline-block text-xs font-bold px-3 py-1 rounded-full mb-3 ${categoryColors[page.category]}`}>
         {categoryLabels[page.category]}
       </span>
