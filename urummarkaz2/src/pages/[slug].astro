@@ -10,6 +10,7 @@ export async function getStaticPaths() {
 }
 
 const { page } = Astro.props;
+const relatedPages = pages.filter((item) => item.category === page.category && item.slug !== page.slug).slice(0, 3);
 
 const organizationId = 'https://urummarkaz.ir/#organization';
 const pageUrl = `https://urummarkaz.ir/${page.slug}`;
@@ -115,6 +116,21 @@ const categoryColors: Record<string, string> = {
         )}
       </ul>
     </aside>
+
+    {relatedPages.length > 0 && (
+      <nav aria-labelledby="related-pages-title" class="space-y-4">
+        <h2 id="related-pages-title" class="text-xl font-bold text-slate-800">مطالب مرتبط</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {relatedPages.map((item) => (
+            <a href={`/${item.slug}`} class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-emerald-400 transition-colors">
+              <h3 class="font-bold text-slate-800 text-sm leading-7">{item.title}</h3>
+              <p class="text-xs text-slate-500 leading-6 mt-2">{item.metaDescription}</p>
+              <span class="inline-block text-emerald-700 text-sm font-bold mt-3">مطالعه مطلب</span>
+            </a>
+          ))}
+        </div>
+      </nav>
+    )}
 
     {/* FAQ */}
     {page.faqs.length > 0 && (
