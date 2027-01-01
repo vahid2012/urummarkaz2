@@ -37,3 +37,85 @@ body {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+
+/* Readability and accessibility baseline */
+html {
+  font-size: 16px;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: #1e293b;
+  text-rendering: optimizeLegibility;
+}
+
+p,
+li {
+  line-height: 1.85;
+}
+
+.text-sm {
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.text-xs {
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+a,
+button,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #10b981;
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+::selection {
+  background: #a7f3d0;
+  color: #064e3b;
+}
+
+@media (max-width: 640px) {
+  body {
+    line-height: 1.9;
+  }
+
+  .text-sm {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
