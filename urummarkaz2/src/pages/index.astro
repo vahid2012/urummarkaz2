@@ -2,12 +2,40 @@
 import Layout from '../layouts/Layout.astro';
 import { pages } from '../data/pages';
 
+const organizationId = 'https://urummarkaz.ir/#organization';
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'اروم مرکز',
-  url: 'https://urummarkaz.ir',
-  description: 'مرجع صادرات، واردات و خدمات گمرکی آذربایجان غربی',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': organizationId,
+      name: 'اروم مرکز',
+      alternateName: 'Urum Markaz',
+      url: 'https://urummarkaz.ir/',
+      description: 'ارائه اطلاعات و خدمات مشاوره در زمینه صادرات، واردات، حمل‌ونقل و امور گمرکی در آذربایجان غربی.',
+      telephone: '+984433465524',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: '+989143403431',
+        contactType: 'customer service',
+        availableLanguage: ['Persian']
+      },
+      areaServed: {
+        '@type': 'AdministrativeArea',
+        name: 'آذربایجان غربی، ایران'
+      },
+      sameAs: ['https://instagram.com/vahid.gholipour2026']
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://urummarkaz.ir/#website',
+      name: 'اروم مرکز',
+      url: 'https://urummarkaz.ir/',
+      inLanguage: 'fa-IR',
+      publisher: { '@id': organizationId },
+      description: 'مرجع اطلاعات و خدمات تجاری، صادرات، واردات و امور گمرکی آذربایجان غربی.'
+    }
+  ]
 };
 
 const categoryLabels: Record<string, string> = {
