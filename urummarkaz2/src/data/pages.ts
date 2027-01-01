@@ -243,7 +243,7 @@ export const pages: PageData[] = [
     slug: 'export-handmade-carpet-rug-azerbaijan',
     title: 'صادرات فرش و گلیم دستباف آذربایجان غربی',
     titleEn: 'Handmade Carpet & Rug Export from West Azerbaijan',
-    metaTitle: 'صادرات فرش و گلیم دستباف آذمیه | اروم مرکز',
+    metaTitle: 'صادرات فرش و گلیم دستباف آذربایجان غربی | اروم مرکز',
     metaDescription: 'صادرات فرش دستباف و گلیم سنتی آذربایجان غربی به اروپا، آمریکا و کشورهای همسایه. هنر اصیل ایرانی با کیفیت صادراتی.',
     image: 'https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1200&h=600&fit=crop',
     imageAlt: 'صادرات فرش و گلیم دستباف آذربایجان غربی',
